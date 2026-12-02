@@ -1,0 +1,114 @@
+{
+  "status": "UNVERIFIED",
+  "source": "manuscript.tex, algorithms.tex and tables.tex",
+  "claims": [
+    {
+      "claim": "Eq. 1 and section 3.5: source-subject cross-entropy and held-out labels excluded",
+      "implementation": "code/signals.py:split_subjects; code/experiment.py:main,run_epoch",
+      "status": "PASS",
+      "qualification": "Validated for supplied identifiers and per-fold checkpoints; external cohort identity is not verified."
+    },
+    {
+      "claim": "Eq. 2 and section 3.2: temporal-patch then spatial-group ordering",
+      "implementation": "code/network.py:StructuredTokens",
+      "status": "PASS",
+      "qualification": "Group averaging, padding and patch size are engineering choices; the paper does not specify projection geometry."
+    },
+    {
+      "claim": "Eq. 3 and Algorithm 1: reconstruct mu and beta envelopes on masked entries",
+      "implementation": "code/signals.py:band_envelopes; code/network.py:factor_mask,mask_input,patch_targets,masked_loss",
+      "status": "NOT_RUN",
+      "qualification": "Band-specific input masking and paper axis ratios are not specified; real-data equivalence has not been established."
+    },
+    {
+      "claim": "Eq. 4: subject-conditioned softplus delta and linear B",
+      "implementation": "code/network.py:SelectiveScan",
+      "status": "PASS",
+      "qualification": "Tested scalar recurrence; the population-mean fallback is absent."
+    },
+    {
+      "claim": "Eq. 5 and Algorithm 2: diagonal recurrent update and output",
+      "implementation": "code/network.py:SelectiveScan",
+      "status": "PASS",
+      "qualification": "Scalar numerical test passed; diagonal channelwise readout is an engineering interpretation."
+    },
+    {
+      "claim": "Section 3.4: baseline mu/beta power and covariance descriptor",
+      "implementation": "code/signals.py:descriptor",
+      "status": "NOT_RUN",
+      "qualification": "Baseline extraction was run on PhysioNet data; covariance convention, filters and short-context fallback differ or are unspecified."
+    },
+    {
+      "claim": "Section 4.1: bidirectional Mamba-2, 1.7 million parameters",
+      "implementation": "code/network.py:BidirectionalBlock,MotorModel",
+      "status": "BLOCKED",
+      "qualification": "Diagonal bidirectional scan is not Mamba-2; layer details, width expansion, normalization, state size and official implementation are not provided."
+    },
+    {
+      "claim": "Section 4.1: 4–40 Hz bandpass, 50 Hz notch, normalization and four-second epochs",
+      "implementation": "code/signals.py:preprocess; code/prepare.py:read_bnci,read_physionet,read_moabb,append_trial",
+      "status": "NOT_RUN",
+      "qualification": "Real IV-2a, IV-2b and PhysioNet sample conversion passed. Filter details, one-second baseline, channel grouping and artifact policy are defaults; OpenBMI and High-Gamma source-data conversions remain unverified and SHU lacks pre-cue context."
+    },
+    {
+      "claim": "Section 4.1: EFM AdamW 200 epochs, lr 0.001, weight decay 0.05, 50 percent mask; fine-tuning AdamW 100 epochs, lr 0.0005, batch 64, 20 seeds",
+      "implementation": "code/settings.json; code/experiment.py:main",
+      "status": "NOT_RUN",
+      "qualification": "Only one seed per invocation; default fine-tune weight decay and pretrain batch size are engineering values. No full benchmark training was run."
+    },
+    {
+      "claim": "Section 4.1 and Table 1: LOSO, eight subject-independent OpenBMI folds, accuracy, stated chance-adjusted kappa, binary macro-F1",
+      "implementation": "code/signals.py:split_subjects; code/experiment.py:class_metrics",
+      "status": "NOT_RUN",
+      "qualification": "The source/target split was exercised on PhysioNet data. Eight-fold assignment is absent. Stated kappa expression is not general empirical-marginal Cohen kappa."
+    },
+    {
+      "claim": "Section 4.1: paired Wilcoxon, Holm adjustment, paired standardized difference",
+      "implementation": "code/experiment.py:paired_comparison,holm_adjust",
+      "status": "NOT_RUN",
+      "qualification": "Holm arithmetic tested; paired statistics are not wired to a full experiment or validated against real fold-level results."
+    },
+    {
+      "claim": "Table 1: cross-subject benchmark results",
+      "implementation": "",
+      "status": "BLOCKED",
+      "qualification": "No participant data, trained weights, original fold assignments or raw result records were provided."
+    },
+    {
+      "claim": "Table 2: scan, subject gate and pretraining ablations and interactions",
+      "implementation": "",
+      "status": "BLOCKED",
+      "qualification": "No complete ablation protocol, data or reference results were provided."
+    },
+    {
+      "claim": "Table 3: probe, corpus scaling and label-efficiency experiments",
+      "implementation": "",
+      "status": "BLOCKED",
+      "qualification": "No frozen-probe training, corpus assignments or experimental records were provided."
+    },
+    {
+      "claim": "Table 4: MACs, latency, memory and scaling",
+      "implementation": "",
+      "status": "NOT_RUN",
+      "qualification": "No edge GPU or benchmark procedure was available; the current network differs from the reported architecture."
+    },
+    {
+      "claim": "Section 3.5: sliding-window evaluation with 250 ms stride",
+      "implementation": "",
+      "status": "NOT_RUN",
+      "qualification": "Sliding-window evaluation was not implemented or executed."
+    },
+    {
+      "claim": "Appendix: hypothesis containment and population fallback",
+      "implementation": "",
+      "status": "BLOCKED",
+      "qualification": "Population-descriptor fallback and a trained unconditioned comparator are not implemented."
+    },
+    {
+      "claim": "Section 4.1: dataset-specific subjects, sampling, classes and event labels",
+      "implementation": "code/prepare.py:read_bnci,read_physionet,read_moabb",
+      "status": "NOT_RUN",
+      "qualification": "IV-2a, IV-2b and PhysioNet samples passed; OpenBMI and High-Gamma only have unverified MOABB adapters and SHU preparation is blocked. High-Gamma is execution, not imagery."
+    }
+  ]
+}

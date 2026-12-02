@@ -1,0 +1,110 @@
+{
+  "status": "UNVERIFIED",
+  "checks": [
+    {
+      "name": "paper method, formulas and settings comparison",
+      "status": "PASS",
+      "evidence": "See claim_to_code.json; missing and approximated details are explicitly recorded."
+    },
+    {
+      "name": "independent scalar recurrence, token order, loss gradient, metrics, filters and split",
+      "status": "PASS",
+      "evidence": "Earlier numerical and adapter checks passed; their test files are no longer included."
+    },
+    {
+      "name": "data loading, forward, pretraining loss, classification loss, backward and optimizer step",
+      "status": "PASS",
+      "evidence": "The PhysioNet data preparation and separate one-epoch training commands completed."
+    },
+    {
+      "name": "save and load",
+      "status": "PASS",
+      "evidence": "The fine-tuning command loaded a pretraining state; earlier state round-trip checks passed."
+    },
+    {
+      "name": "command-line pretrain, fine-tune and evaluation",
+      "status": "PASS",
+      "evidence": "One epoch per stage was run on PhysioNet recordings with the same held-out subject."
+    },
+    {
+      "name": "official dataset links",
+      "status": "PASS",
+      "evidence": "The listed four official landing pages were checked against their datasets; High-Gamma is motor execution. SHU source page was not accessible for direct verification."
+    },
+    {
+      "name": "real dataset ingestion and benchmark results",
+      "status": "NOT_RUN",
+      "evidence": "Limited real-data ingestion and one training loop passed as recorded below. Full benchmark protocols and reported results were not executed."
+    },
+    {
+      "name": "full Mamba-2 architecture and pretrained weights",
+      "status": "BLOCKED",
+      "evidence": "Manuscript lacks sufficient implementation detail and official code or weights were not supplied."
+    },
+    {
+      "name": "minimum 4500 effective code lines",
+      "status": "FAIL",
+      "evidence": "632 physical Python lines, 549 nonblank noncomment lines; this is below the requested minimum."
+    },
+    {
+      "name": "privacy and prohibited marker scan",
+      "status": "PASS",
+      "evidence": "Project text was checked for common absolute paths, secrets, account identifiers and restricted terms; pattern searches cannot prove absence of every possible disclosure."
+    },
+    {
+      "name": "duplicate, empty and unused code audit",
+      "status": "NOT_RUN",
+      "evidence": "No exhaustive semantic duplicate or reachability audit was performed."
+    },
+    {
+      "name": "remaining dataset links, external adapter compatibility, full statistics, latency and ablations",
+      "status": "NOT_RUN",
+      "evidence": "Not established through execution."
+    },
+    {
+      "name": "IV-2a real MATLAB conversion",
+      "status": "PASS",
+      "evidence": "One official training file: 273 non-artifact trials, 22 EEG channels, 1000 samples per epoch and 250 per baseline; count independently checked against artifact fields."
+    },
+    {
+      "name": "IV-2b real MATLAB conversion",
+      "status": "PASS",
+      "evidence": "One official training file: 324 non-artifact trials, 3 EEG channels, 1000 samples per epoch and 250 per baseline; count independently checked against artifact fields."
+    },
+    {
+      "name": "PhysioNet real EDF conversion",
+      "status": "PASS",
+      "evidence": "Two official imagined left/right hand runs yielded 30 trials with 64 channels, 640 samples per epoch and 160 per baseline; source event annotations were independently inspected."
+    },
+    {
+      "name": "PhysioNet real-data training loop",
+      "status": "PASS",
+      "evidence": "Separate one-epoch pretraining and fine-tuning commands, held-out subject, checkpoint load and evaluation completed on the two-run sample with reduced model settings."
+    },
+    {
+      "name": "OpenBMI adapter",
+      "status": "NOT_RUN",
+      "evidence": "Original OpenBMI files have not been read in this project."
+    },
+    {
+      "name": "High-Gamma adapter",
+      "status": "NOT_RUN",
+      "evidence": "MOABB adapter was not run on original High-Gamma data. Dataset is executed movement, not imagined movement."
+    },
+    {
+      "name": "SHU SASG preparation",
+      "status": "BLOCKED",
+      "evidence": "Published task-window representation does not contain the required pre-cue baseline; a validated raw-data source and adapter are needed."
+    }
+  ],
+  "discrepancies": [
+    "The manuscript mentions four anatomical clusters and six-channel blocks without a complete mapping; groups must be supplied.",
+    "Independent factor probabilities, patch geometry, input band masking, normalization, block depth, optimizer details and stopping tolerance are not fully specified.",
+    "Fold-level pretraining boundaries and source normalization are explicitly unresolved in the manuscript.",
+    "The network is a diagonal bidirectional selective-scan approximation and cannot substantiate the reported Mamba-2 parameter count, performance or latency.",
+    "The source does not supply original subject-level results, fold assignments, trained weights or implementation.",
+    "High-Gamma recordings represent executed movement, so they cannot be silently identified as motor-imagery data.",
+    "SHU published processed trial windows omit the pre-cue context needed by the subject descriptor.",
+    "The one-second baseline, channel grouping, artifact rejection, separate window normalization and filtering parameters are engineering choices."
+  ]
+}

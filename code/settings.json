@@ -1,0 +1,24 @@
+{
+  "provenance": {
+    "width": "paper section 4.1",
+    "mask_ratio": "paper section 4.1, aggregate envelope mask",
+    "pretrain.learning_rate": "paper section 4.1",
+    "pretrain.epochs": "paper section 4.1",
+    "pretrain.weight_decay": "paper section 4.1",
+    "finetune.learning_rate": "paper section 4.1",
+    "finetune.epochs": "paper section 4.1",
+    "batch_size": "paper section 4.1, fine-tuning only",
+    "remaining_values": "engineering defaults; select groups according to recorded montage"
+  },
+  "sampling_rate": 250,
+  "groups": [[0], [1], [2]],
+  "classes": 2,
+  "width": 128,
+  "depth": 2,
+  "patch": 50,
+  "mask_ratio": 0.5,
+  "batch_size": 64,
+  "seed": 0,
+  "pretrain": {"learning_rate": 0.001, "epochs": 200, "weight_decay": 0.05},
+  "finetune": {"learning_rate": 0.0005, "epochs": 100, "weight_decay": 0.05}
+}

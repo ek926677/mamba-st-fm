@@ -1,0 +1,59 @@
+{
+  "status": "UNVERIFIED",
+  "hash_algorithm": "sha256",
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 3617,
+      "sha256": "790e246b40fedff83f63ebb55fca8805c58dccc1f52bbf10db5987dc6f0391c5"
+    },
+    {
+      "file": "claim_to_code.json",
+      "bytes": 6143,
+      "sha256": "c7000d25198c7337546a6a2a95b171e98da2c249e18b528f9c371279d768fa6a"
+    },
+    {
+      "file": "code/experiment.py",
+      "bytes": 7742,
+      "sha256": "d6a0cbb7859563b03c70e48d6ba40de0981f3b1f3568622af4361f6ed0c3a0e5"
+    },
+    {
+      "file": "code/network.py",
+      "bytes": 6036,
+      "sha256": "435c73fc19129c7ab3ec9f2ad55cda8a0acb2c5e5530952df76901e790119fb4"
+    },
+    {
+      "file": "code/prepare.py",
+      "bytes": 10571,
+      "sha256": "bd49c46a2b79cf432fbdfebacf1beaa1470bced16f7083aa2ededa4c0acb7555"
+    },
+    {
+      "file": "code/requirements.txt",
+      "bytes": 64,
+      "sha256": "e0e9bd8c47611654210930bbaf764539f48ad7b5bdd4447873f0cdf899482d5c"
+    },
+    {
+      "file": "code/settings.json",
+      "bytes": 836,
+      "sha256": "fa0c9095939a8b840f4c16f62f45eb8d93eeb4f1666cc9c24563e86d10220170"
+    },
+    {
+      "file": "code/signals.py",
+      "bytes": 4499,
+      "sha256": "102f658a28f186ee67f937e740bfcf209fb8700b9011615be1f5dc2dc8fede27"
+    },
+    {
+      "file": "dataset_urls.txt",
+      "bytes": 340,
+      "sha256": "f5e20f7e00eb4cb9cfb3245e97f3dc228bf9c35a4906ea5560c6cb7be376e415"
+    },
+    {
+      "file": "verification_report.json",
+      "bytes": 5539,
+      "sha256": "f97b233cfb9c429a032623b0ebd6339f4f1bffe33b2290e1289d313817171df2"
+    }
+  ],
+  "python_physical_lines": 632,
+  "python_nonblank_noncomment_lines": 549,
+  "scope": "Manifest excludes itself; hashes establish file integrity only, not scientific correctness."
+}
