@@ -4,8 +4,8 @@
   "files": [
     {
       "file": "README.md",
-      "bytes": 3617,
-      "sha256": "790e246b40fedff83f63ebb55fca8805c58dccc1f52bbf10db5987dc6f0391c5"
+      "bytes": 3425,
+      "sha256": "5cc5d4d56c189c30a82f6cc0d32dadd63869d2ce35a252d50fe487827e01775c"
     },
     {
       "file": "claim_to_code.json",

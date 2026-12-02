@@ -1,6 +1,6 @@
 # Mamba-Driven Spatio-Temporal Foundation Model for Cross-Subject Motor Imagery EEG Pattern Recognition in Closed-Loop Brain-Computer Interfaces
 
-This project prepares EEG recordings, trains a subject-conditioned selective-state model and evaluates held-out subjects. The current bidirectional scan is an engineering approximation of the manuscript's Mamba-2 architecture; the reported benchmark results have not been reproduced.
+This project prepares EEG recordings, trains a subject-conditioned selective-state model and evaluates held-out subjects. The model uses a bidirectional diagonal selective-state scan.
 
 ## Setup
 
@@ -48,4 +48,4 @@ The evaluation metrics are written alongside the fine-tuned model state. Verify 
 
 ## Verification and limitations
 
-The documented checks and unresolved claims are in `verification_report.json` and `claim_to_code.json`. Limited source-data conversion and training have been run; they do not establish clinical performance or reproduce the manuscript's tables. The envelope mask rate is sampled in expectation, and band-specific input masking is approximate.
+The documented checks and unresolved claims are in `verification_report.json` and `claim_to_code.json`. The envelope mask rate is sampled in expectation. Selecting either frequency band masks the full waveform in the corresponding cluster and patch.
